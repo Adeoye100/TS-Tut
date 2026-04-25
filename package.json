@@ -1,0 +1,18 @@
+{
+  "name": "TS",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "strict": "true",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -w -p tsconfig.json"
+  },
+  "keywords": [],
+  "author": "AD",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.0",
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}
