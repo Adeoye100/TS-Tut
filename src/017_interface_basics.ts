@@ -1,6 +1,6 @@
 /* * Interface Basics (with React):
 * named shaped for objects
- */
+* */
 
 interface User_01 {
     id: string;
@@ -19,7 +19,7 @@ const user: User_01 = {
 };
 
 // Single inheritance
-const admin_01 : Admin_01 = {
+const admin_01 : Admin_01 = {...user,
     id: "u2",
     name: "Ad as Admin",
     age: 36,
@@ -29,31 +29,34 @@ const admin_01 : Admin_01 = {
     createdAt : new Date()
 };
 
-interface Admin_01 extends User_01 {
-    isAdmin: boolean,
-    permissions: string["admin"]
-}
+// interface Admin_01 extends User_01 {
+//     isAdmin: boolean,
+//     permissions: string["admin"]
+// }
 
-const admin_01: Admin_01 = {...user,
-    isAdmin: true,
-    permissions: ["admin"]
-};
 
 interface WithMeta1{
-    meta: {
+    meta?: {
         active : boolean
     }
 }
 
+interface Admin_01 {
+}
 
+// MULTIPLE INHERITANCE
 interface AdminWithMeta extends Admin_01, WithMeta1{
 
 }
 
-const adminWithMeta_01: User_01 = {
+const adminWithMeta_01: AdminWithMeta = {
     id: "u1",
     name: "Ad as admin",
     age: 36,
     email: "Ad@mailprovider.com",
-    createdAt : new Date()
+    createdAt : new Date(),
+    permissions: ["admin"],
+    meta : {
+        active : true,
+    }
 };

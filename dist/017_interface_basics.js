@@ -1,7 +1,7 @@
 "use strict";
 /* * Interface Basics (with React):
 * named shaped for objects
- */
+* */
 const user = {
     id: "u1",
     name: "Ad",
@@ -10,7 +10,7 @@ const user = {
     createdAt: new Date()
 };
 // Single inheritance
-const admin_01 = {
+const admin_01 = { ...user,
     id: "u2",
     name: "Ad as Admin",
     age: 36,
@@ -19,14 +19,14 @@ const admin_01 = {
     isAdmin: true,
     createdAt: new Date()
 };
-const admin_01 = { ...user,
-    isAdmin: true,
-    permissions: ["admin"]
-};
 const adminWithMeta_01 = {
     id: "u1",
     name: "Ad as admin",
     age: 36,
     email: "Ad@mailprovider.com",
-    createdAt: new Date()
+    createdAt: new Date(),
+    permissions: ["admin"],
+    meta: {
+        active: true,
+    }
 };
